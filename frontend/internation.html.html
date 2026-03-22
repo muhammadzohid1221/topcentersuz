@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internation O'quv Markazi - Top Centers</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffe600 0%, #eecc0a07 100%);
+            min-height: 100vh;
+            color: #000000;
+        }
+        
+        /* NAVIGATION */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        .btn-back {
+            padding: 0.5rem 1.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .btn-back:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+        }
+        
+        /* MAIN CONTENT */
+        .main-container {
+            margin-top: 100px;
+            padding: 2rem 5%;
+        }
+        
+        /* CENTER PROFILE */
+        .center-profile {
+            background: rgb(121, 115, 115);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(204, 186, 186, 0.2);
+            margin-bottom: 3rem;
+        }
+        
+        .profile-header {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+        }
+        
+        /* RASM UCHUN JOY - Siz rasm qo'yasiz */
+        .center-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .profile-badge {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255,255,255,0.95);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .badge-1 {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .profile-content {
+            padding: 3rem;
+        }
+        
+        .profile-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .profile-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #f0e7e7;
+        }
+        
+        /* STATISTICS CARDS */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .stat-card.highlight {
+            background: linear-gradient(45deg, #7c7d83, #f5f1f8);
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .stat-desc {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* INFO SECTIONS */
+        .info-section {
+            margin: 3rem 0;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #b4c1e7, #b5b3b8);
+        }
+        
+        .achievement-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+            border-left: 5px solid #667eea;
+        }
+        
+        .achievement-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        /* IELTS TIMELINE */
+        .timeline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .timeline-item {
+            flex: 1;
+            text-align: center;
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .timeline-item:not(:last-child)::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #eef0f7;
+        }
+        
+        .timeline-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #f3f4f7, #ece9f0);
+            color: rgb(37, 37, 37);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1rem;
+        }
+        
+        .timeline-text {
+            font-weight: 600;
+            color: #f0e9e9;
+        }
+        
+        .timeline-desc {
+            color: #0c0c0c;
+            margin-top: 0.5rem;
+        }
+        
+        /* REVIEWS */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .review-card {
+            background: #d3d1d1;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .reviewer-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #181717;
+        }
+        
+        .review-text {
+            color: #666;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        
+        .review-rating {
+            color: #FFD700;
+            font-weight: 600;
+        }
+        
+        /* CONTACT SECTION */
+        .contact-section {
+            background: linear-gradient(135deg, #7f8083, #818081);
+            padding: 3rem;
+            border-radius: 20px;
+            color: rgb(8, 8, 8);
+            margin: 3rem 0;
+        }
+        
+        .contact-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-btn {
+            padding: 1rem 2rem;
+            background: rgb(31, 30, 30);
+            color: #f7f3f3;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .contact-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 3rem 5% 1rem;
+            margin-top: 4rem;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(20, 19, 19, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="index.html.html" class="logo">Top Centers</a>
+        <div class="nav-links">
+            <a href="index.html.html">Bosh sahifa</a>
+            <a href="#">Markazlar</a>
+            <a href="#">Reyting</a>
+            <a href="#">Bog'lanish</a>
+            <a href="index.html.html" class="btn-back">← Orqaga</a>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <!-- CENTER PROFILE -->
+        <div class="center-profile">
+            <div class="profile-header">
+                <!-- RASM UCHUN JOY - image deb qo'yilgan -->
+                <img src="internatiion center.jpg" alt="Internation O'quv Markazi" class="center-image" style="display: none;" onload="this.style.display='block'">
+                <div class="profile-badge">
+                    <span class="badge-1"> #1</span>
+                </div>
+            </div>
+            
+            <div class="profile-content">
+                <h1 class="profile-title">Internation O'quv Markazi</h1>
+                
+                <div class="profile-meta">
+                    <span class="meta-item">📍 Chilonzor, Toshkent</span>
+                    <span class="meta-item">📞 +998 90 123 45 67</span>
+                    <span class="meta-item">✉️ info@internation.uz</span>
+                    <span class="meta-item">⭐ 4.9 (342 sharh)</span>
+                </div>
+                
+                <!-- MUHIM STATISTIKA -->
+                <div class="stats-grid">
+                    <div class="stat-card highlight">
+                        <div class="stat-number">4 oy</div>
+                        <div class="stat-label">IELTS 7 kafolati</div>
+                        <div class="stat-desc">O'rtacha 4 oyda natija</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">O'quvchilar</div>
+                        <div class="stat-desc">Hozirda tahsil olmoqda</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Muvaffaqiyat</div>
+                        <div class="stat-desc">O'quvchilar IELTS 7+ oladi</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Tajriba</div>
+                        <div class="stat-desc">Yillik tajriba</div>
+                    </div>
+                </div>
+                
+                <!-- IELTS TIMELINE - 4 oy -->
+                <div class="info-section">
+                    <h2 class="section-title">IELTS 7 gacha bo'lgan yo'l</h2>
+                    
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-number">1</div>
+                            <div class="timeline-text">1-oy</div>
+                            <div class="timeline-desc">Asosiy grammatika va lug'at</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-number">2</div>
+                            <div class="timeline-text">2-oy</div>
+                            <div class="timeline-desc">Listening va Reading strategiyalari</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-number">3</div>
+                            <div class="timeline-text">3-oy</div>
+                            <div class="timeline-desc">Writing va Speaking amaliyoti</div>
+                        </div>
+                        
+                        <div class="timeline-item">
+                            <div class="timeline-number">4</div>
+                            <div class="timeline-text">4-oy</div>
+                            <div class="timeline-desc">Mock test va imtihon</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- YUTUQLAR -->
+                <div class="info-section">
+                    <h2 class="section-title">Yutuqlarimiz</h2>
+                    
+                    <div class="achievement-card">
+                        <div class="achievement-title">🎯 2023 yil natijalari</div>
+                        <p>120 o'quvchi IELTS 7+ oldi, 45 o'quvchi IELTS 8+</p>
+                    </div>
+                    
+                    <div class="achievement-card">
+                        <div class="achievement-title">🏆 Eng yaxshi markaz 2023</div>
+                        <p>"Chet tillari" yo'nalishida yilning eng yaxshi markazi</p>
+                    </div>
+                    
+                    <div class="achievement-card">
+                        <div class="achievement-title">👨‍🏫 Tajribali ustozlar</div>
+                        <p>15 nafar sertifikatlangan, IELTS 8.5+ ustozlar</p>
+                    </div>
+                </div>
+                
+                <!-- O'QUVCHILAR SHARHLARI -->
+                <div class="info-section">
+                    <h2 class="section-title">O'quvchilar sharhlari</h2>
+                    
+                    <div class="reviews-grid">
+                        <div class="review-card">
+                            <div class="reviewer-name">Aziza Karimova</div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                            <div class="review-text">"4 oyda IELTS 7.5 oldim. Juda samarali kurs!"</div>
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="reviewer-name">Jamshid Aliyev</div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                            <div class="review-text">"Ustozlar professional, muhit ajoyib. Tavsiya qilaman!"</div>
+                        </div>
+                        
+                        <div class="review-card">
+                            <div class="reviewer-name">Malika Rahimova</div>
+                            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+                            <div class="review-text">"3 oyda 6.5 dan 8 ga ko'tardim. Rahmat Internation!"</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- KONTAKT -->
+                <div class="contact-section">
+                    <h2 style="font-family: 'Playfair Display'; font-size: 2rem; margin-bottom: 1rem;">Hoziroq ro'yxatdan o'ting!</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">IELTS 7 ni 4 oyda kafolatlaymiz. Bepul sinov darsi!</p>
+                    
+                    <div class="contact-buttons">
+                        <a href="#" class="contact-btn">📞 Bog'lanish</a>
+                        <a href="#" class="contact-btn">📅 Darsga yozilish</a>
+                        <a href="#" class="contact-btn">📊 Test topshirish</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="copyright">
+            © 2026 Top Centers. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+</body>
+</html>

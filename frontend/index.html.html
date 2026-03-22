@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Centers - O'zbekistonning eng yaxshi o'quv markazlari</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            color: #333;
+        }
+        
+        /* NAVIGATION - Qizil aksanlar bilan */
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(220, 20, 60, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: #DC143C;  /* Qizil rang */
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #DC143C;  /* Qizil */
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        
+        .btn-login {
+            border: 2px solid #DC143C;
+            color: #DC143C;
+        }
+        
+        .btn-login:hover {
+            background: #DC143C;
+            color: white;
+        }
+        
+        .btn-register {
+            background: #DC143C;
+            color: white;
+        }
+        
+        .btn-register:hover {
+            background: #B22222;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 20, 60, 0.3);
+        }
+        
+        /* MAIN CONTENT */
+        .main-container {
+            margin-top: 80px;
+            padding: 2rem 5%;
+        }
+        
+        /* HERO SECTION - Qizil gradient */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #DC143C, #B22222);
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 20px 40px rgba(220, 20, 60, 0.3);
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* SEARCH BAR */
+        .search-section {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 1rem 2rem;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+        }
+        
+        .search-box button {
+            padding: 1rem 2rem;
+            background: #DC143C;
+            border: none;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .search-box button:hover {
+            background: #B22222;
+        }
+        
+        /* CENTERS GRID */
+        .centers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .center-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.1);
+            transition: 0.3s;
+            position: relative;
+            border: 1px solid rgba(220, 20, 60, 0.1);
+        }
+        
+        .center-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(220, 20, 60, 0.2);
+            border-color: #DC143C;
+        }
+        
+        .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #DC143C;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+        
+        .card-image {
+            height: 180px;
+            background: linear-gradient(45deg, #DC143C, #B22222);
+            position: relative;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .card-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .rating {
+            color: #DC143C;
+            font-weight: 600;
+        }
+        
+        .view-details {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: #DC143C;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .view-details:hover {
+            background: #B22222;
+            transform: scale(1.05);
+        }
+        
+        /* CATEGORIES */
+        .categories {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            justify-content: center;
+        }
+        
+        .category {
+            padding: 0.5rem 1.5rem;
+            background: #f8f8f8;
+            border-radius: 50px;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+        
+        .category:hover {
+            background: #DC143C;
+            color: white;
+            border-color: #DC143C;
+        }
+        
+        .category.active {
+            background: #DC143C;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* STATS */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 4rem 0;
+            padding: 2rem;
+            background: #f8f8f8;
+            border-radius: 20px;
+            border: 1px solid rgba(220, 20, 60, 0.1);
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #DC143C;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 5% 1rem;
+            margin-top: 4rem;
+            border-radius: 20px 20px 0 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            color: #DC143C;
+        }
+        
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #DC143C;
+            transform: translateX(5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="#" class="logo">Top Centers</a>
+        <div class="nav-links">
+            <a href="#">Bosh sahifa</a>
+            <a href="#">Markazlar</a>
+            <a href="#">Reyting</a>
+            <a href="#">Bog'lanish</a>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-login">Kirish</a>
+                <a href="#" class="btn btn-register">Ro'yxatdan o'tish</a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="main-container">
+        <!-- HERO SECTION -->
+        <div class="hero">
+            <h1>O'zbekistonning eng yaxshi<br>o'quv markazlari</h1>
+            <p>Top 20 private learning centerlar reytingi</p>
+            
+            <!-- SEARCH -->
+            <div class="search-section">
+                <div class="search-box">
+                    <input type="text" placeholder="O'quv markazi nomini kiriting...">
+                    <button>Qidirish</button>
+                </div>
+            </div>
+            
+            <!-- CATEGORIES -->
+            <div class="categories">
+                <span class="category active">Barchasi</span>
+                <span class="category">Chet tillari</span>
+                <span class="category">Mental arifmetika</span>
+                <span class="category">IELTS</span>
+                <span class="category">IT</span>
+            </div>
+        </div>
+        
+        <!-- STATS -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">O'quv markazlari</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">10k+</div>
+                <div class="stat-label">O'quvchilar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Yo'nalishlar</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.8</div>
+                <div class="stat-label">O'rtacha reyting</div>
+            </div>
+        </div>
+        
+        <!-- TOP 6 MARKAZLAR -->
+        <h2 style="color: #DC143C; font-family: 'Playfair Display'; text-align: center; margin: 3rem 0 2rem; font-size: 2.5rem;">
+            Top 6 o'quv markazlari
+        </h2>
+        
+        <div class="centers-grid">
+            <!-- 1. INTERNATION (Link internation.html ga) -->
+            <div class="center-card">
+                <div class="card-badge"> #1</div>
+                <div class="picture">
+                    <img src="internation.jpg" alt="internation" width="390px" height="198">
+                </div>
+                <div class="card-content">
+                    <h3>Internation O'quv Markazi</h3>
+                    <div class="card-meta">
+                        <span>📍 Toshkent</span>
+                        <span class="rating">⭐ 4.9</span>
+                    </div>
+                    <p>IELTS, CEFR, chet tillari. 4 oyda IELTS 7 kafolat</p>
+                    <a href="internation.html.html" class="view-details">Batafsil</a>
+                </div>
+            </div>
+            
+            <!-- 2. CAMBRIDGE LEARNING CENTER -->
+            <div class="center-card">
+                <div class="card-badge">#2</div>
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <h3>Cambridge Learning Center</h3>
+                    <div class="card-meta">
+                        <span>📍 Toshkent</span>
+                        <span class="rating">⭐ 4.8</span>
+                    </div>
+                    <p>Cambridge sertifikati, ingliz tili, IELTS</p>
+                    <a href="#" class="view-details">Batafsil</a>
+                </div>
+            </div>
+            
+            <!-- 3. IELTS ZONE -->
+            <div class="center-card">
+                <div class="card-badge">#3</div>
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <h3>IELTS Zone</h3>
+                    <div class="card-meta">
+                        <span>📍 Toshkent</span>
+                        <span class="rating">⭐ 4.7</span>
+                    </div>
+                    <p>IELTS maxsus tayyorlov, individual darslar</p>
+                    <a href="#" class="view-details">Batafsil</a>
+                </div>
+            </div>
+            
+            <!-- 4. EVEREST -->
+            <div class="center-card">
+                <div class="card-badge"> #4</div>
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <h3>Everest</h3>
+                    <div class="card-meta">
+                        <span>📍 Toshkent</span>
+                        <span class="rating">⭐ 4.6</span>
+                    </div>
+                    <p>Barcha fanlar, chet tillari, matematika</p>
+                    <a href="#" class="view-details">Batafsil</a>
+                </div>
+            </div>
+            
+            <!-- 5. DIYORBEK'S IELTS -->
+            <div class="center-card">
+                <div class="card-badge">#5</div>
+                <div class="card-image"></div>
+                <div class="card-content">
+                    <h3>Diyorbek's IELTS</h3>
+                    <div class="card-meta">
+                        <span>📍 Toshkent</span>
+                        <span class="rating">⭐ 4.8</span>
+                    </div>
+                    <p>IELTS 7+ kafolat, intensive course</p>
+                    <a href="#" class="view-details">Batafsil</a>
+                </div>
+            </div>
+            
+            <!-- 6. ADMIRE -->
+            <div class="center-card">
+                <div class="card-badge">#6</div>
+                <div class="picture">
+                    <img src="admire.jpg" alt="admire" width="390px" height="198px">
+
+                </div>
+                    <h3>Admire</h3>
+                    <div class="card-meta">
+                        <span>📍 Buvayda tumani</span>
+                        <span class="rating">⭐ 4.5</span>
+                    </div>
+                    <p>Chet tillari, SAT, IELTS</p>
+                    <a href="admire.html.html" class="view-details">Batafsil</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BARCHASINI KO'RISH TUGMASI -->
+        <div style="text-align: center; margin: 4rem 0;">
+            <a href="#" class="btn btn-register" style="padding: 1rem 3rem; font-size: 1.2rem;">
+                Barcha 20 ta markazni ko'rish →
+            </a>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Top Centers</h4>
+                <p>O'zbekistondagi eng yaxshi private learning centerlar reytingi</p>
+            </div>
+            <div class="footer-section">
+                <h4>Markazlar</h4>
+                <a href="#">Barcha markazlar</a>
+                <a href="#">Top 10</a>
+                <a href="#">Kategoriyalar</a>
+            </div>
+            <div class="footer-section">
+                <h4>Foydalanuvchi</h4>
+                <a href="#">Kirish</a>
+                <a href="#">Ro'yxatdan o'tish</a>
+            </div>
+            <div class="footer-section">
+                <h4>Bog'lanish</h4>
+                <a href="#">Telegram</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 Top Centers. Barcha huquqlar himoyalangan.
+        </div>
+    </footer>
+</body>
+</html>
